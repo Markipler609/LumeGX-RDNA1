@@ -1148,6 +1148,9 @@ impl App {
             if toggle(ui, &mut v, on, off) {}
         });
         self.s.set(key, if v { "on" } else { "off" });
+        if key == "pipelines_all" {
+            self.s.set("fps_profile", "custom");
+        }
     }
 
     fn picker_card(&mut self, ui: &mut egui::Ui, key: &str, title: &str, note: &str, enabled: bool) -> bool {
@@ -1163,6 +1166,9 @@ impl App {
                 cur = values[0].clone();
             }
             self.s.set(key, cur);
+        }
+        if changed && matches!(key, "frame_rate" | "upscaler" | "texture_detail" | "stream_budget" | "pipeline_wait" | "mesh_batch") {
+            self.s.set("fps_profile", "custom");
         }
         changed
     }
